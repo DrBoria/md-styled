@@ -2,17 +2,17 @@ import { css, DefaultTheme } from 'styled-components';
 
 export type TWithBasicElementOffsets = {
   /** added offset right by multiplying theme baseOffset variable */
-  offsetRight?: boolean | number;
+  $offsetRight?: boolean | number;
   /** added offset bottom by multiplying theme baseOffset variable */
-  offsetBottom?: boolean | number;
+  $offsetBottom?: boolean | number;
 };
 
 export const withOffsetsRight = css`
-  ${({ offsetRight, theme }: TWithBasicElementOffsets & { theme: DefaultTheme }) =>
-    offsetRight && theme.offsets.betweenElements}
+  ${({ $offsetRight, theme }: TWithBasicElementOffsets & { theme: DefaultTheme }) =>
+    $offsetRight && theme.offsets.betweenElements}
 `;
 
 export const withOffsetBottom = css`
-  ${({ offsetBottom, theme }: TWithBasicElementOffsets & { theme: DefaultTheme }) =>
-    offsetBottom && theme.offsets.betweenElements}
+  ${({ $offsetBottom, theme }: TWithBasicElementOffsets & { theme: DefaultTheme }) =>
+    $offsetBottom && theme.offsets.betweenElements}
 `;
