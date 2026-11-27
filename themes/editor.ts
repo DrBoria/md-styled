@@ -1,5 +1,5 @@
-import type { ThemeInterface } from './types.js';
-import baseTheme from './baseTheme.js';
+import type { ThemeInterface } from "@md/styles/types";
+import baseTheme from "./baseTheme.js";
 
 /**
  * A ZONE theme for the code-editing situation (README §2): a complete design
@@ -14,26 +14,26 @@ import baseTheme from './baseTheme.js';
  * fields are invented here.
  */
 const codeEditor = {
-  ...baseTheme,
-  theme: 'codeEditor',
-  font: {
-    ...baseTheme.font,
-    family: {
-      // The code surface is text: both roles read as monospace.
-      text: 'monospace',
-      title: 'monospace',
-    },
-    weight: {
-      ...baseTheme.font.weight,
-      // Code stays regular weight regardless of the outer theme's headings.
-      text: '400',
-    },
-    transform: {
-      ...baseTheme.font.transform,
-      // Code is never re-cased: the source must read exactly as written.
-      text: 'none',
-    },
-  },
+	...baseTheme,
+	theme: "codeEditor",
+	font: {
+		...baseTheme.font,
+		family: {
+			// The code surface is text: both roles read as monospace.
+			text: "monospace",
+			title: "monospace",
+		},
+		weight: {
+			...baseTheme.font.weight,
+			// Code stays regular weight regardless of the outer theme's headings.
+			text: "400",
+		},
+		transform: {
+			...baseTheme.font.transform,
+			// Code is never re-cased: the source must read exactly as written.
+			text: "none",
+		},
+	},
 } satisfies ThemeInterface;
 
 export default codeEditor;
