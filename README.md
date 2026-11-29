@@ -9,6 +9,16 @@ This document is the contract. The `STYLES` block of the repo-root
 what the linter demands from `packages/components`, `packages/sections`,
 `apps` and this package itself.
 
+## Install
+
+```bash
+npm i @md/styles react styled-components
+```
+
+`react` `>=18 <20` and `styled-components` `>=6 <7` are peer dependencies;
+`styled-reset` is installed with the package. ESM only (`"type": "module"`),
+Node 18 or newer.
+
 ---
 
 ## 1. Philosophy: code stores logic, not values
@@ -753,3 +763,10 @@ A component depends on a **fixed narrow contract**, not on a design:
 
 If a component cannot be tested without knowing a concrete design, hardcode
 has leaked into the component and must go back into a theme.
+
+---
+
+## Repository
+
+- GitHub: <https://github.com/DrBoria/md-styled>
+- Licence: Apache-2.0 (`LICENSE`).
