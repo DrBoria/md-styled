@@ -1,6 +1,6 @@
-// The shared config comes from the `@md/eslint` devDependency: this repository
+// The shared config comes from the `@md/config` devDependency: this repository
 // is standalone, there is no sibling `packages/eslint` to require by path.
-const baseConfig = require("@md/eslint/base");
+const { base: baseConfig } = require("@md/config/eslint");
 // The architecture rule is NOT wired here: it builds one repo-wide state, so it
 // runs once, over the whole tree, from the project's own products pass. Wiring
 // it per file meant one full scan per file.
