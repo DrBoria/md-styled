@@ -22,7 +22,7 @@ export default defineConfig({
 		},
 
 		rolldownOptions: {
-			external: [/^react($|\/)/, /^react-dom($|\/)/, /^styled-components($|\/)/, /^styled-reset($|\/)/, /^@md\//],
+			external: [/^react($|\/)/, /^react-dom($|\/)/, /^styled-components($|\/)/, /^styled-reset($|\/)/, /^@md-code\//],
 			treeshake: true,
 		},
 	},
