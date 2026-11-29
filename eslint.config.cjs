@@ -1,12 +1,9 @@
-// The shared configs are required by path (not the `@md/eslint` package name)
-// so resolution never depends on how pnpm hoists workspace links, and so the
-// devDependency on `@md/eslint` does not close the turbo build graph into a
-// cycle (`@md/eslint` -> `follow-architecture` -> `styles`).
-const baseConfig = require("../eslint/base.js");
+// The shared config comes from the `@md/eslint` devDependency: this repository
+// is standalone, there is no sibling `packages/eslint` to require by path.
+const baseConfig = require("@md/eslint/base");
 // The architecture rule is NOT wired here: it builds one repo-wide state, so it
-// runs once, over the whole workspace, from
-// `packages/follow-architecture/eslint.products.config.mjs` (root `lint` /
-// `lint:overview`). Wiring it per package meant one full scan per package.
+// runs once, over the whole tree, from the project's own products pass. Wiring
+// it per file meant one full scan per file.
 
 module.exports = [
   ...baseConfig,

@@ -1,6 +1,13 @@
 {
 	"name": "@md/styles",
 	"version": "0.0.0",
+	"packageManager": "pnpm@10.18.3",
+	"engines": {
+		"node": ">=18"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"private": false,
 	"type": "module",
 	"description": "> Here lies global definition for styles in application and ThemeProviderWrapper > All global/reusable styles should be placed in this folder.",
@@ -55,23 +62,35 @@
 	},
 	"scripts": {
 		"typecheck": "tsc -p tsconfig.json --noEmit",
-		"format": "prettier --write \"**/*.{ts,tsx,js,jsx,css,json}\" --ignore-path ../../.prettierignore",
-		"format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,css,json}\" --ignore-path ../../.prettierignore",
+		"format": "prettier --write \"**/*.{ts,tsx,js,jsx,css,json}\" --ignore-path .prettierignore",
+		"format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,css,json}\" --ignore-path .prettierignore",
 		"test": "echo \"no tests\"",
 		"lint": "eslint . && stylelint '**/*.{css,ts,tsx}' && tsc --noEmit",
 		"lint:fix": "eslint . --fix && stylelint '**/*.{css,ts,tsx}' --fix",
 		"build": "vite build && npm run types",
-		"types": "node ../../scripts/emit-types.mjs"
+		"types": "node scripts/emit-types.mjs",
+		"version-packages": "changeset version",
+		"release": "pnpm build && changeset publish"
 	},
-	"author": "",
-	"license": "ISC",
+	"author": "DrBoria <dr.boria@gmail.com>",
+	"license": "Apache-2.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/DrBoria/md-styled.git"
+	},
+	"bugs": {
+		"url": "https://github.com/DrBoria/md-styled/issues"
+	},
+	"homepage": "https://github.com/DrBoria/md-styled#readme",
 	"dependencies": {
 		"styled-reset": "^4.5.2"
 	},
 	"devDependencies": {
+		"@changesets/cli": "^2.27.0",
 		"@eslint/eslintrc": "^3.3.0",
 		"@eslint/js": "^9.9.1",
-		"@md/tsconfig": "workspace:*",
+		"@md/eslint": "^0.0.1",
+		"@md/tsconfig": "^0.0.1",
 		"@types/node": "22.13.10",
 		"@types/react": "^19.3.0",
 		"@types/react-dom": "^19.3.0",
